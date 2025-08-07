@@ -1,0 +1,132 @@
+{
+  "format": 1,
+  "restore": {
+    "/home/arjun/Projects/StockSimulator/Models/StockSimulator.Models.csproj": {}
+  },
+  "projects": {
+    "/home/arjun/Projects/StockSimulator/Core/StockSimulator.Core.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/arjun/Projects/StockSimulator/Core/StockSimulator.Core.csproj",
+        "projectName": "StockSimulator.Core",
+        "projectPath": "/home/arjun/Projects/StockSimulator/Core/StockSimulator.Core.csproj",
+        "packagesPath": "/home/arjun/.nuget/packages/",
+        "outputPath": "/home/arjun/Projects/StockSimulator/Core/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/arjun/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/lib/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/9.0.106/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/home/arjun/Projects/StockSimulator/Models/StockSimulator.Models.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/arjun/Projects/StockSimulator/Models/StockSimulator.Models.csproj",
+        "projectName": "StockSimulator.Models",
+        "projectPath": "/home/arjun/Projects/StockSimulator/Models/StockSimulator.Models.csproj",
+        "packagesPath": "/home/arjun/.nuget/packages/",
+        "outputPath": "/home/arjun/Projects/StockSimulator/Models/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/arjun/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/lib/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/home/arjun/Projects/StockSimulator/Core/StockSimulator.Core.csproj": {
+                "projectPath": "/home/arjun/Projects/StockSimulator/Core/StockSimulator.Core.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/9.0.106/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+/home/arjun/Projects/StockSimulator/obj/Debug/net9.0/StockSimulator.GeneratedMSBuildEditorConfig.editorconfig
+/home/arjun/Projects/StockSimulator/obj/Debug/net9.0/StockSimulator.AssemblyInfoInputs.cache
+/home/arjun/Projects/StockSimulator/obj/Debug/net9.0/StockSimulator.AssemblyInfo.cs
+/home/arjun/Projects/StockSimulator/obj/Debug/net9.0/StockSimulator.csproj.CoreCompileInputs.cache
+/home/arjun/Projects/StockSimulator/bin/Debug/net9.0/StockSimulator.deps.json
+/home/arjun/Projects/StockSimulator/bin/Debug/net9.0/StockSimulator.dll
+/home/arjun/Projects/StockSimulator/bin/Debug/net9.0/StockSimulator.pdb
+/home/arjun/Projects/StockSimulator/obj/Debug/net9.0/StockSimulator.dll
+/home/arjun/Projects/StockSimulator/obj/Debug/net9.0/refint/StockSimulator.dll
+/home/arjun/Projects/StockSimulator/obj/Debug/net9.0/StockSimulator.pdb
+/home/arjun/Projects/StockSimulator/obj/Debug/net9.0/ref/StockSimulator.dll

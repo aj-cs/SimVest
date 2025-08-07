@@ -1,0 +1,52 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StockSimulator.Core", "Core\StockSimulator.Core.csproj", "{EB877703-C465-45DB-96FA-7F9D7132273B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StockSimulator.Data", "Data\StockSimulator.Data.csproj", "{22E205F4-7756-4887-85CA-216F3E15B1DB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StockSimulator.Strategies", "Strategies\StockSimulator.Strategies.csproj", "{E3DF7198-5BDA-45D7-9E62-4D7C123E174F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StockSimulator.Models", "Models\StockSimulator.Models.csproj", "{C4C51545-EE13-43C2-8BBE-C651D33D3375}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StockSimulator.Optimizers", "Optimizers\StockSimulator.Optimizers.csproj", "{6FF53226-FE91-40DB-9953-96C356D4E598}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StockSimulator.App", "App\StockSimulator.App.csproj", "{7859EFFE-6E98-4571-BFD6-EFEFCC827162}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EB877703-C465-45DB-96FA-7F9D7132273B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EB877703-C465-45DB-96FA-7F9D7132273B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EB877703-C465-45DB-96FA-7F9D7132273B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EB877703-C465-45DB-96FA-7F9D7132273B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{22E205F4-7756-4887-85CA-216F3E15B1DB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{22E205F4-7756-4887-85CA-216F3E15B1DB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{22E205F4-7756-4887-85CA-216F3E15B1DB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{22E205F4-7756-4887-85CA-216F3E15B1DB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E3DF7198-5BDA-45D7-9E62-4D7C123E174F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E3DF7198-5BDA-45D7-9E62-4D7C123E174F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E3DF7198-5BDA-45D7-9E62-4D7C123E174F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E3DF7198-5BDA-45D7-9E62-4D7C123E174F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C4C51545-EE13-43C2-8BBE-C651D33D3375}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C4C51545-EE13-43C2-8BBE-C651D33D3375}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C4C51545-EE13-43C2-8BBE-C651D33D3375}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C4C51545-EE13-43C2-8BBE-C651D33D3375}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6FF53226-FE91-40DB-9953-96C356D4E598}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6FF53226-FE91-40DB-9953-96C356D4E598}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6FF53226-FE91-40DB-9953-96C356D4E598}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6FF53226-FE91-40DB-9953-96C356D4E598}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7859EFFE-6E98-4571-BFD6-EFEFCC827162}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7859EFFE-6E98-4571-BFD6-EFEFCC827162}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7859EFFE-6E98-4571-BFD6-EFEFCC827162}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7859EFFE-6E98-4571-BFD6-EFEFCC827162}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
