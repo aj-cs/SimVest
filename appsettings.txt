@@ -1,0 +1,2 @@
+dotnet user-secrets set "Alpaca:KeyId" "YOUR_KEY"
+dotnet user-secrets set "Alpaca:SecretKey" "YOUR_SECRET"

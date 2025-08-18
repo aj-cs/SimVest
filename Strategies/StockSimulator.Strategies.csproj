@@ -5,10 +5,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+
   <ItemGroup>
-    <ProjectReference Include="..\Core\StockSimulator.Core.csproj" />
+    <ProjectReference Include="..\Core\Interfaces\StockSimulator.Core.Interfaces.csproj" />
+    <ProjectReference Include="..\Domain\StockSimulator.Domain.csproj" />
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Core\StockSimulator.Core.Interfaces.csproj" />
-  </ItemGroup>
+
 </Project>

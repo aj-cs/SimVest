@@ -8,12 +8,11 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Core\StockSimulator.Core.csproj" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Core\StockSimulator.Core.Interfaces.csproj" />
+    <ProjectReference Include="..\Core\Interfaces\StockSimulator.Core.Interfaces.csproj" />
+    <ProjectReference Include="..\Domain\StockSimulator.Domain.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="YahooFinanceApi" Version="2.3.3" />
+    <PackageReference Include="Alpaca.Markets" Version="8.0.0-beta3" />
   </ItemGroup>
 </Project>

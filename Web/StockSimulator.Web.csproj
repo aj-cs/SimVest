@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Services\StockSimulator.Web.Services.csproj" />
+    <ProjectReference Include="..\Dtos\StockSimulator.Web.Dtos.csproj" />
+    <ProjectReference Include="..\Controllers\StockSimulator.Web.Controllers.csproj" />
+    <ProjectReference Include="..\..\Domain\StockSimulator.Domain.csproj" />
+    <ProjectReference Include="..\..\Core\StockSimulator.Core.csproj" />
+    <ProjectReference Include="..\..\App\StockSimulator.App.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.2.0" />
+  </ItemGroup>
+
+</Project>

@@ -1,24 +1,29 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <!-- Meta project to build all subprojects together -->
     <TargetFramework>net9.0</TargetFramework>
     <!-- Prevent packing as a nuget package -->
     <IsPackable>false</IsPackable>
+    <UserSecretsId>bf0ee240-8fc1-4de5-9429-15d43df188d8</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
     <!-- Core domain and engine -->
-    <ProjectReference Include="StockSimulator.Core/StockSimulator.Core.csproj" />
+    <ProjectReference Include="Core\StockSimulator.Core.csproj" />
     <!-- Data providers and cleaners -->
-    <ProjectReference Include="StockSimulator.Data/StockSimulator.Data.csproj" />
+    <ProjectReference Include="Data\StockSimulator.Data.csproj" />
     <!-- Trading strategy implementations -->
-    <ProjectReference Include="StockSimulator.Strategies/StockSimulator.Strategies.csproj" />
+    <ProjectReference Include="Strategies\StockSimulator.Strategies.csproj" />
     <!-- Predictive models (forecasters, risk estimators) -->
-    <ProjectReference Include="StockSimulator.Models/StockSimulator.Models.csproj" />
+    <ProjectReference Include="Models\StockSimulator.Models.csproj" />
     <!-- Portfolio optimization solvers -->
-    <ProjectReference Include="StockSimulator.Optimizers/StockSimulator.Optimizers.csproj" />
+    <ProjectReference Include="Optimizers\StockSimulator.Optimizers.csproj" />
     <!-- Application entry point -->
-    <ProjectReference Include="StockSimulator.App/StockSimulator.App.csproj" />
+    <ProjectReference Include="App\StockSimulator.App.csproj" />
+    <!-- Web entry point -->
+    <ProjectReference Include="Web\StockSimulator.Web.csproj" />
+    <!-- Domain entry point -->
+    <ProjectReference Include="Domain\StockSimulator.Domain.csproj" />
   </ItemGroup>
 </Project>
 
