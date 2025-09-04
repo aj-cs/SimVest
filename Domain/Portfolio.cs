@@ -1,6 +1,5 @@
 using System.Collections.Concurrent;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 
 namespace StockSimulator.Domain;
 
@@ -25,7 +24,7 @@ public sealed class Portfolio
         Cash -= amount;
     }
 
-    public void ApplyExecution(OrderSide side, string symbol, decimal price, decimal quantity, DateTimeOffset timeUtc, Guid orderId)
+    public Execution ApplyExecution(OrderSide side, string symbol, decimal price, decimal quantity, DateTimeOffset timeUtc, Guid orderId)
     {
         var cost = price * quantity;
         if (side == OrderSide.Buy)
@@ -50,7 +49,10 @@ public sealed class Portfolio
         var p = GetOrAddPosition(symbol);
         p.ApplyExecution(side, price, quantity);
 
-        TradeHistory.Add(new Execution(orderId, symbol, timeUtc, price, quantity));
+        var e = new Execution(orderId, symbol, timeUtc, price, quantity);
+        TradeHistory.Add(e);
+
+        return e;
     }
 
 }

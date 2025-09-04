@@ -3,7 +3,7 @@ using StockSimulator.Core;
 using StockSimulator.Core.Interfaces;
 using StockSimulator.Data;
 using Microsoft.Extensions.DependencyInjection;
-using Swashbuckle.AspNetCore.SwaggerGen;
+using Microsoft.AspNetCore.Builder;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,8 +14,31 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-builder.Services.AddSingleton<IPriceProvider, AlpacaBarProvider>();
-builder.Services.AddSingleton<IQuoteProvider, AlpacaQuoteProvider>();
+// Add HttpClient for Alpaca API calls
+builder.Services.AddHttpClient();
+
+// Add configuration-based services
+builder.Services.AddSingleton<BrokerSettings>();
+
+// Add Alpaca providers with factory methods to inject dependencies
+builder.Services.AddSingleton<IPriceProvider>(provider =>
+{
+    var httpClient = provider.GetRequiredService<HttpClient>();
+    var config = builder.Configuration;
+    return new AlpacaBarProvider(httpClient, 
+        config["Alpaca:KeyId"] ?? "demo_key", 
+        config["Alpaca:SecretKey"] ?? "demo_secret");
+});
+
+builder.Services.AddSingleton<IQuoteProvider>(provider =>
+{
+    var httpClient = provider.GetRequiredService<HttpClient>();
+    var config = builder.Configuration;
+    return new AlpacaQuoteProvider(httpClient, 
+        config["Alpaca:KeyId"] ?? "demo_key", 
+        config["Alpaca:SecretKey"] ?? "demo_secret");
+});
+
 builder.Services.AddSingleton<PaperBroker>();
 
 

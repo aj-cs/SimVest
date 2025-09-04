@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Services\StockSimulator.Web.Services.csproj" />
+    <!-- <ProjectReference Include="..\Services\StockSimulator.Web.Services.csproj" /> -->
     <ProjectReference Include="..\Dtos\StockSimulator.Web.Dtos.csproj" />
     <ProjectReference Include="..\Controllers\StockSimulator.Web.Controllers.csproj" />
     <ProjectReference Include="..\..\Domain\StockSimulator.Domain.csproj" />

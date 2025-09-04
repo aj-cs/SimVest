@@ -7,12 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Core\StockSimulator.Core.csproj" />
+    <!-- <ProjectReference Include="..\Core\StockSimulator.Core.csproj" /> -->
     <ProjectReference Include="..\Core\Interfaces\StockSimulator.Core.Interfaces.csproj" />
     <ProjectReference Include="..\Domain\StockSimulator.Domain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Alpaca.Markets" Version="8.0.0-beta3" />
-  </ItemGroup>
+  <!-- <ItemGroup> -->
+  <!--   <PackageReference Include="Alpaca.Markets" Version="8.0.0-beta3" /> -->
+  <!-- </ItemGroup> -->
 </Project>

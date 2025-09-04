@@ -10,7 +10,8 @@ public sealed class AlpacaQuoteProvider : IQuoteProvider
     private readonly string _key;
     private readonly string _secret;
 
-    private readonly Dictionary<string, (DateTimeOffset ts, decimal price)> _cache = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, (DateTimeOffset ts, decimal price)> _cache
+        = new(StringComparer.OrdinalIgnoreCase);
     private readonly TimeSpan _ttl = TimeSpan.FromSeconds(2); //brief cache to not hammer the calls
     private readonly object _gate = new();
 

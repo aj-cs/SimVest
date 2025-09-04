@@ -9,6 +9,12 @@
   <ItemGroup>
     <ProjectReference Include="..\Services\StockSimulator.Web.Services.csproj" />
     <ProjectReference Include="..\Dtos\StockSimulator.Web.Dtos.csproj" />
+    <ProjectReference Include="..\..\Core\StockSimulator.Core.csproj" />
+    <ProjectReference Include="..\..\Domain\StockSimulator.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore" Version="2.3.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.3" />
+  </ItemGroup>
 </Project>

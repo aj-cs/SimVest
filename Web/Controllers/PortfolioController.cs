@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
+using StockSimulator.Core;
 using StockSimulator.Domain;
-using StockSimulator.Web.Services;
 
 namespace StockSimulator.Web.Controllers;
 
@@ -9,16 +9,9 @@ namespace StockSimulator.Web.Controllers;
 public class PortfolioController : ControllerBase
 {
     private readonly PaperBroker _broker;
-
-    public PortfolioController(PaperBroker broker)
-    {
-        _broker = broker;
-    }
+    public PortfolioController(PaperBroker broker) => _broker = broker;
 
     [HttpGet]
-    public Portfolio Get()
-    {
-        return _broker.Portfolio;
-    }
+    public Portfolio Get() => _broker.Portfolio;
 }
 

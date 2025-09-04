@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
+using StockSimulator.Core;
 using StockSimulator.Domain;
-using StockSimulator.Web.Services;
 
 namespace StockSimulator.Web.Controllers;
 
@@ -16,21 +16,37 @@ public class CashController : ControllerBase
     }
 
     [HttpGet]
-    public decimal Get()
-    {
-        return _broker.Portfolio.Cash;
-    }
+    public ActionResult<decimal> Get() => _broker.Portfolio.Cash;
+
 
     [HttpPost("deposit")]
-    public void Deposit(decimal amount)
+    public IActionResult Deposit([FromQuery] decimal amount)
     {
+        if (amount <= 0)
+        {
+            return BadRequest("Amount must be > 0");
+        }
         _broker.Portfolio.Deposit(amount);
+        return Ok(new { _broker.Portfolio.Cash });
     }
 
     [HttpPost("withdraw")]
-    public void Withdraw(decimal amount)
+    public IActionResult Withdraw([FromQuery] decimal amount)
     {
-        _broker.Portfolio.Withdraw(amount);
+        if (amount <= 0)
+        {
+            return BadRequest("Amount must be > 0.");
+        }
+
+        try
+        {
+            _broker.Portfolio.Withdraw(amount);
+            return Ok(new { _broker.Portfolio.Cash });
+        }
+
+        catch (Exception ex)
+        {
+            return BadRequest(ex.Message);
+        }
     }
 }
-
