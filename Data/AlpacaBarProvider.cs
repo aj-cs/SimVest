@@ -23,8 +23,10 @@ public sealed class AlpacaBarProvider : IPriceProvider
     {
         // Alpaca bars endpoint (IEX on free plan). Example:
         // GET https://data.alpaca.markets/v2/stocks/{symbol}/bars?timeframe=1Min&limit=500&adjustment=all&feed=iex
+        // ISO 8601 start time (round-trip)
+        var start = DateTimeOffset.UtcNow.AddDays(-2).ToString("O");
         var url = $"https://data.alpaca.markets/v2/stocks/{Uri.EscapeDataString(symbol)}/bars" +
-                  $"?timeframe={Uri.EscapeDataString(interval)}&limit=500&adjustment=all&feed=iex";
+                  $"?timeframe={Uri.EscapeDataString(interval)}&limit=500&adjustment=all&feed=iex&start={Uri.EscapeDataString(start)}";
 
         using var req = new HttpRequestMessage(HttpMethod.Get, url);
         req.Headers.Add("APCA-API-KEY-ID", _key);
@@ -50,7 +52,7 @@ public sealed class AlpacaBarProvider : IPriceProvider
             decimal h = el.GetProperty("h").GetDecimal();
             decimal l = el.GetProperty("l").GetDecimal();
             decimal c = el.GetProperty("c").GetDecimal();
-            long v    = el.GetProperty("v").GetInt64();
+            long v = el.GetProperty("v").GetInt64();
 
             var tod = tUtc.TimeOfDay;
             bool isRegular = tod >= new TimeSpan(13, 30, 0) && tod < new TimeSpan(20, 0, 0);

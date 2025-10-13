@@ -1,0 +1,297 @@
+@page "/orders"
+@using StockSimulator.Domain
+@using StockSimulator.UI.Services
+@inject TradingApiService TradingApi
+@rendermode InteractiveServer
+
+<PageTitle>Orders</PageTitle>
+
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-4">Order History</h1>
+            <p class="lead">View and track all your trading orders</p>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <button class="btn btn-primary" @onclick="LoadOrders" disabled="@isLoading">
+                @if (isLoading)
+                {
+                    <span class="spinner-border spinner-border-sm me-2"></span>
+                }
+                Refresh Orders
+            </button>
+        </div>
+        <div class="col-md-6 text-end">
+            <a href="/trade" class="btn btn-success">
+                Place New Order
+            </a>
+        </div>
+    </div>
+
+    @if (orders != null && orders.Any())
+    {
+        <!-- Order Statistics -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card border-primary">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-primary">Total Orders</h5>
+                        <h2 class="text-primary">@orders.Count</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-success">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-success">Filled</h5>
+                        <h2 class="text-success">@orders.Count(o => o.Status == OrderStatus.Filled)</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-warning">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-warning">Active</h5>
+                        <h2 class="text-warning">@orders.Count(o => o.IsActive)</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-danger">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-danger">Cancelled</h5>
+                        <h2 class="text-danger">@orders.Count(o => o.Status == OrderStatus.Cancelled)</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Order Details</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Symbol</th>
+                                        <th>Side</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                        <th>Quantity</th>
+                                        <th>Filled</th>
+                                        <th>Price</th>
+                                        <th>Avg Fill</th>
+                                        <th>Total Value</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var order in orders.OrderByDescending(o => o.SubmittedAtUtc))
+                                    {
+                                        <tr class="@GetRowClass(order)">
+                                            <td>
+                                                <small>@order.SubmittedAtUtc.ToString("MM/dd HH:mm:ss")</small>
+                                            </td>
+                                            <td><strong>@order.Symbol</strong></td>
+                                            <td>
+                                                <span class="badge @GetSideBadgeClass(order.Side)">
+                                                    @(order.Side == OrderSide.Buy ? "BUY" : "SELL")
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <small>@GetOrderTypeDisplay(order.Type)</small>
+                                            </td>
+                                            <td>
+                                                <span class="badge @GetStatusBadgeClass(order.Status)">
+                                                    @GetStatusDisplay(order.Status)
+                                                </span>
+                                            </td>
+                                            <td>@order.Quantity.ToString("N2")</td>
+                                            <td>
+                                                @order.FilledQuantity.ToString("N2")
+                                                @if (order.FilledQuantity < order.Quantity && order.IsActive)
+                                                {
+                                                    <small class="text-muted">
+                                                        <br />(@order.RemainingQuantity.ToString("N2") left)
+                                                    </small>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (order.Type == OrderType.Market)
+                                                {
+                                                    <small class="text-muted">Market</small>
+                                                }
+                                                else
+                                                {
+                                                    @if (order.LimitPrice.HasValue)
+                                                    {
+                                                        <small>L: @order.LimitPrice.Value.ToString("C2")</small><br />
+                                                    }
+                                                    @if (order.StopPrice.HasValue)
+                                                    {
+                                                        <small>S: @order.StopPrice.Value.ToString("C2")</small>
+                                                    }
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (order.AvgFillPrice.HasValue)
+                                                {
+                                                    <span>@order.AvgFillPrice.Value.ToString("C2")</span>
+                                                }
+                                                else
+                                                {
+                                                    <small class="text-muted">-</small>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (order.AvgFillPrice.HasValue)
+                                                {
+                                                    var totalValue = order.FilledQuantity * order.AvgFillPrice.Value;
+                                                    <strong class="@(order.Side == OrderSide.Buy ? "text-danger" : "text-success")">
+                                                        @totalValue.ToString("C2")
+                                                    </strong>
+                                                }
+                                                else
+                                                {
+                                                    <small class="text-muted">-</small>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (order.IsActive)
+                                                {
+                                                    <button class="btn btn-sm btn-danger" @onclick="() => CancelOrder(order.Id)" disabled="@isLoading">
+                                                        Cancel
+                                                    </button>
+                                                }
+                                                else
+                                                {
+                                                    <small class="text-muted">-</small>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else if (orders != null && !orders.Any())
+    {
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h4>No Orders Yet</h4>
+                        <p class="text-muted">You haven't placed any orders yet. Start trading to see your order history here!</p>
+                        <a href="/trade" class="btn btn-primary btn-lg">Place Your First Order</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-center">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Loading order history...</p>
+        </div>
+    }
+</div>
+
+@code {
+    private List<Order>? orders;
+    private bool isLoading;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadOrders();
+    }
+
+    private async Task LoadOrders()
+    {
+        isLoading = true;
+        orders = await TradingApi.GetOrdersAsync();
+        isLoading = false;
+        StateHasChanged();
+    }
+
+    private async Task CancelOrder(Guid orderId)
+    {
+        isLoading = true;
+        var success = await TradingApi.CancelOrderAsync(orderId);
+        if (success)
+        {
+            await LoadOrders(); // Refresh the orders list
+        }
+        isLoading = false;
+    }
+
+    private string GetRowClass(Order order)
+    {
+        return order.Status switch
+        {
+            OrderStatus.Filled => "table-success",
+            OrderStatus.Cancelled => "table-danger",
+            OrderStatus.Open or OrderStatus.PartiallyFilled => "table-warning",
+            _ => ""
+        };
+    }
+
+    private string GetSideBadgeClass(OrderSide side)
+    {
+        return side == OrderSide.Buy ? "bg-success" : "bg-warning text-dark";
+    }
+
+    private string GetStatusBadgeClass(OrderStatus status)
+    {
+        return status switch
+        {
+            OrderStatus.Filled => "bg-success",
+            OrderStatus.Cancelled => "bg-danger",
+            OrderStatus.Open => "bg-primary",
+            OrderStatus.PartiallyFilled => "bg-warning text-dark",
+            OrderStatus.Rejected => "bg-danger",
+            _ => "bg-secondary"
+        };
+    }
+
+    private string GetStatusDisplay(OrderStatus status)
+    {
+        return status switch
+        {
+            OrderStatus.Filled => "FILLED",
+            OrderStatus.Cancelled => "CANCELLED",
+            OrderStatus.Open => "OPEN",
+            OrderStatus.PartiallyFilled => "PARTIAL",
+            OrderStatus.Rejected => "REJECTED",
+            OrderStatus.New => "NEW",
+            _ => status.ToString().ToUpper()
+        };
+    }
+
+    private string GetOrderTypeDisplay(OrderType type)
+    {
+        return type switch
+        {
+            OrderType.Market => "Market",
+            OrderType.Limit => "Limit",
+            OrderType.Stop => "Stop",
+            OrderType.StopLimit => "Stop-Limit",
+            _ => type.ToString()
+        };
+    }
+}

@@ -11,6 +11,7 @@
     <ProjectReference Include="..\Dtos\StockSimulator.Web.Dtos.csproj" />
     <ProjectReference Include="..\..\Core\StockSimulator.Core.csproj" />
     <ProjectReference Include="..\..\Domain\StockSimulator.Domain.csproj" />
+    <ProjectReference Include="..\..\Database\StockSimulator.Database.csproj" />
   </ItemGroup>
 
   <ItemGroup>

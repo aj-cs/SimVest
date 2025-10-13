@@ -2,6 +2,7 @@ namespace StockSimulator.Domain;
 
 public sealed class Order
 {
+    public Guid PortfolioId { get; init; }
     public Guid Id { get; init; } = Guid.NewGuid();
     public string Symbol { get; init; } = "";
     public OrderSide Side { get; init; }
@@ -13,11 +14,11 @@ public sealed class Order
 
     // mutable states
     public DateTimeOffset SubmittedAtUtc { get; init; } = DateTimeOffset.UtcNow;
-    public DateTimeOffset LastUpdatedUtc { get; private set; }
-    public OrderStatus Status { get; private set; } = OrderStatus.New;
-    public decimal FilledQuantity { get; private set; }
-    public decimal? AvgFillPrice { get; private set; }
-    public string? CloseReason { get; private set; }
+    public DateTimeOffset LastUpdatedUtc { get; set; }
+    public OrderStatus Status { get; set; } = OrderStatus.New;
+    public decimal FilledQuantity { get; set; }
+    public decimal? AvgFillPrice { get; set; }
+    public string? CloseReason { get; set; }
 
     public decimal RemainingQuantity => Quantity - FilledQuantity;
     public bool IsActive => Status is OrderStatus.Open or OrderStatus.PartiallyFilled;

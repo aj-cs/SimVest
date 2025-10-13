@@ -20,7 +20,10 @@ public class TradingController
 
     public void CancelOrder(Guid orderId)
     {
-        _broker.CancelOrder(orderId);
+        if (_broker.TryGetOrder(orderId, out var o) && o is not null)
+        {
+            _broker.CancelOrder(orderId, o.PortfolioId);
+        }
     }
 
     public Order GetOrder(Guid orderId)

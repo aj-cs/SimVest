@@ -1,0 +1,321 @@
+@page "/trade"
+@using StockSimulator.Domain
+@using StockSimulator.UI.Services
+@inject TradingApiService TradingApi
+@rendermode InteractiveServer
+
+<PageTitle>Place Order</PageTitle>
+
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-4">Place Order</h1>
+            <p class="lead">Execute your trading strategy with market and limit orders</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Order Entry</h4>
+                </div>
+                <div class="card-body">
+                    <EditForm Model="@orderRequest" OnValidSubmit="@PlaceOrder">
+                        <DataAnnotationsValidator />
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Stock Symbol</label>
+                                <InputText class="form-control form-control-lg" @bind-Value="orderRequest.Symbol" 
+                                          placeholder="e.g., AAPL, TSLA, MSFT" style="text-transform: uppercase;" />
+                                <ValidationMessage For="@(() => orderRequest.Symbol)" class="text-danger" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Quantity</label>
+                                <InputNumber class="form-control form-control-lg" @bind-Value="orderRequest.Quantity" 
+                                           placeholder="Number of shares" />
+                                <ValidationMessage For="@(() => orderRequest.Quantity)" class="text-danger" />
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Order Side</label>
+                                <InputSelect class="form-select form-select-lg" @bind-Value="orderRequest.Side">
+                                    <option value="@OrderSide.Buy">Buy (Go Long)</option>
+                                    <option value="@OrderSide.Sell">Sell (Go Short or Close)</option>
+                                </InputSelect>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Order Type</label>
+                                <InputSelect class="form-select form-select-lg" @bind-Value="orderRequest.Type" @onchange="OnOrderTypeChanged">
+                                    <option value="@OrderType.Market">Market Order</option>
+                                    <option value="@OrderType.Limit">Limit Order</option>
+                                    <option value="@OrderType.Stop">Stop Order</option>
+                                    <option value="@OrderType.StopLimit">Stop-Limit Order</option>
+                                </InputSelect>
+                            </div>
+                        </div>
+
+                        @if (orderRequest.Type == OrderType.Limit || orderRequest.Type == OrderType.StopLimit)
+                        {
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Limit Price</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">$</span>
+                                        <InputNumber class="form-control" @bind-Value="orderRequest.LimitPrice" 
+                                                   placeholder="0.00" step="0.01" />
+                                    </div>
+                                    <ValidationMessage For="@(() => orderRequest.LimitPrice)" class="text-danger" />
+                                </div>
+                                @if (orderRequest.Type == OrderType.StopLimit)
+                                {
+                                    <div class="col-md-6">
+                                        <label class="form-label">Stop Price</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">$</span>
+                                            <InputNumber class="form-control" @bind-Value="orderRequest.StopPrice" 
+                                                       placeholder="0.00" step="0.01" />
+                                        </div>
+                                        <ValidationMessage For="@(() => orderRequest.StopPrice)" class="text-danger" />
+                                    </div>
+                                }
+                            </div>
+                        }
+
+                        @if (orderRequest.Type == OrderType.Stop)
+                        {
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Stop Price</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">$</span>
+                                        <InputNumber class="form-control" @bind-Value="orderRequest.StopPrice" 
+                                                   placeholder="0.00" step="0.01" />
+                                    </div>
+                                    <ValidationMessage For="@(() => orderRequest.StopPrice)" class="text-danger" />
+                                </div>
+                            </div>
+                        }
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Time in Force</label>
+                                <InputSelect class="form-select" @bind-Value="orderRequest.TimeInForce">
+                                    <option value="@TimeInForce.Day">Day Order</option>
+                                    <option value="@TimeInForce.Gtc">Good Till Canceled</option>
+                                </InputSelect>
+                            </div>
+                        </div>
+
+                        <!-- Order Summary -->
+                        <div class="alert alert-info">
+                            <h5>Order Summary</h5>
+                            <p><strong>Action:</strong> @GetOrderDescription()</p>
+                            <p><strong>Estimated Cost:</strong> @GetEstimatedCost()</p>
+                            @if (orderRequest.Side == OrderSide.Sell && orderRequest.Type == OrderType.Market)
+                            {
+                                <div class="alert alert-warning mt-2">
+                                    <strong>Short Selling:</strong> This will create a short position if you don't own shares of @orderRequest.Symbol.ToUpper()
+                                </div>
+                            }
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn @GetButtonClass() btn-lg" disabled="@isLoading">
+                                @if (isLoading)
+                                {
+                                    <span class="spinner-border spinner-border-sm me-2"></span>
+                                }
+                                @GetButtonText()
+                            </button>
+                        </div>
+                    </EditForm>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-info">
+                <div class="card-header">
+                    <h5>Trading Tips</h5>
+                </div>
+                <div class="card-body">
+                    <h6>Order Types:</h6>
+                    <ul class="list-unstyled">
+                        <li><strong>Market:</strong> Execute immediately at current price</li>
+                        <li><strong>Limit:</strong> Execute only at specified price or better</li>
+                        <li><strong>Stop:</strong> Trigger market order when price hits stop</li>
+                        <li><strong>Stop-Limit:</strong> Trigger limit order when price hits stop</li>
+                    </ul>
+                    
+                    <h6 class="mt-3">Short Selling:</h6>
+                    <ul class="list-unstyled">
+                        <li><strong>Sell first:</strong> Borrow shares and sell them</li>
+                        <li><strong>Get cash:</strong> Receive proceeds immediately</li>
+                        <li><strong>Buy later:</strong> Buy back shares to close position</li>
+                        <li><strong>Profit:</strong> Keep the difference if price drops</li>
+                    </ul>
+                </div>
+            </div>
+
+            @if (currentCash.HasValue)
+            {
+                <div class="card border-success mt-3">
+                    <div class="card-body text-center">
+                        <h5 class="text-success">Available Cash</h5>
+                        <h3 class="text-success">@currentCash.Value.ToString("C2")</h3>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div class="toast show" role="alert">
+            <div class="toast-header">
+                <strong class="me-auto">@(isError ? "❌" : "✅") @(isError ? "Error" : "Success")</strong>
+                <button type="button" class="btn-close" @onclick="ClearMessage"></button>
+            </div>
+            <div class="toast-body">
+                @message
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private PlaceOrderRequest orderRequest = new();
+    private bool isLoading;
+    private string message = "";
+    private bool isError;
+    private decimal? currentCash;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Set defaults
+        orderRequest.Side = OrderSide.Buy;
+        orderRequest.Type = OrderType.Market;
+        orderRequest.TimeInForce = TimeInForce.Day;
+        orderRequest.Quantity = 1;
+        
+        // Load current cash
+        currentCash = await TradingApi.GetCashAsync();
+    }
+
+    private async Task PlaceOrder()
+    {
+        if (string.IsNullOrWhiteSpace(orderRequest.Symbol) || orderRequest.Quantity <= 0)
+        {
+            ShowMessage("Please fill in all required fields", true);
+            return;
+        }
+
+        isLoading = true;
+        
+        try
+        {
+            var (order, errorMessage) = await TradingApi.PlaceOrderAsync(orderRequest);
+            
+            if (order != null)
+            {
+                ShowMessage($"Order placed successfully! Order ID: {order.Id}", false);
+                
+                // Reset form
+                orderRequest = new PlaceOrderRequest
+                {
+                    Side = OrderSide.Buy,
+                    Type = OrderType.Market,
+                    TimeInForce = TimeInForce.Day,
+                    Quantity = 1
+                };
+                
+                // Refresh cash
+                currentCash = await TradingApi.GetCashAsync();
+            }
+            else
+            {
+                // Show the detailed error message from the backend
+                ShowMessage(errorMessage ?? "Failed to place order. Please check your inputs.", true);
+            }
+        }
+        catch (Exception ex)
+        {
+            ShowMessage($"Error placing order: {ex.Message}", true);
+        }
+        
+        isLoading = false;
+    }
+
+    private void OnOrderTypeChanged(ChangeEventArgs e)
+    {
+        if (Enum.TryParse<OrderType>(e.Value?.ToString(), out var orderType))
+        {
+            orderRequest.Type = orderType;
+            
+            // Clear prices when switching types
+            if (orderType == OrderType.Market)
+            {
+                orderRequest.LimitPrice = null;
+                orderRequest.StopPrice = null;
+            }
+        }
+    }
+
+    private string GetOrderDescription()
+    {
+        var action = orderRequest.Side == OrderSide.Buy ? "Buy" : "Sell";
+        var symbol = string.IsNullOrWhiteSpace(orderRequest.Symbol) ? "[Symbol]" : orderRequest.Symbol.ToUpper();
+        var quantity = orderRequest.Quantity > 0 ? orderRequest.Quantity.ToString("N0") : "[Qty]";
+        
+        return $"{action} {quantity} shares of {symbol}";
+    }
+
+    private string GetEstimatedCost()
+    {
+        if (orderRequest.Quantity <= 0) return "Enter quantity";
+        
+        if (orderRequest.Type == OrderType.Market)
+        {
+            return "Market price (executed immediately)";
+        }
+        else if (orderRequest.LimitPrice.HasValue)
+        {
+            var cost = orderRequest.Quantity * orderRequest.LimitPrice.Value;
+            return $"~{cost:C2} (at limit price)";
+        }
+        
+        return "Enter price details";
+    }
+
+    private string GetButtonClass()
+    {
+        return orderRequest.Side == OrderSide.Buy ? "btn-success" : "btn-warning";
+    }
+
+    private string GetButtonText()
+    {
+        var action = orderRequest.Side == OrderSide.Buy ? "Buy" : "Sell";
+        var symbol = string.IsNullOrWhiteSpace(orderRequest.Symbol) ? "" : $" {orderRequest.Symbol.ToUpper()}";
+        return $"{action}{symbol}";
+    }
+
+    private void ShowMessage(string msg, bool error)
+    {
+        message = msg;
+        isError = error;
+        StateHasChanged();
+    }
+
+    private void ClearMessage()
+    {
+        message = "";
+        StateHasChanged();
+    }
+
+}

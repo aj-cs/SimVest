@@ -2,6 +2,7 @@ namespace StockSimulator.Domain;
 
 public sealed class Execution
 {
+    public Guid PortfolioId { get; init; }
     public Guid Id { get; init; } = Guid.NewGuid();
     public Guid OrderId { get; init; }
     public string Symbol { get; init; } = "";

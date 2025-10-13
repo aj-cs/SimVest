@@ -10,9 +10,9 @@
     <!-- <ProjectReference Include="..\Services\StockSimulator.Web.Services.csproj" /> -->
     <ProjectReference Include="..\Dtos\StockSimulator.Web.Dtos.csproj" />
     <ProjectReference Include="..\Controllers\StockSimulator.Web.Controllers.csproj" />
-    <ProjectReference Include="..\..\Domain\StockSimulator.Domain.csproj" />
-    <ProjectReference Include="..\..\Core\StockSimulator.Core.csproj" />
-    <ProjectReference Include="..\..\App\StockSimulator.App.csproj" />
+    <ProjectReference Include="..\Domain\StockSimulator.Domain.csproj" />
+    <ProjectReference Include="..\Core\StockSimulator.Core.csproj" />
+    <ProjectReference Include="..\App\StockSimulator.App.csproj" />
   </ItemGroup>
 
   <ItemGroup>

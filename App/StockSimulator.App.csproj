@@ -5,6 +5,7 @@
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <UserSecretsId>b04ece03-c464-4e04-8ce7-c192e19cf648</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -13,9 +14,17 @@
     <ProjectReference Include="..\Strategies\StockSimulator.Strategies.csproj" />
     <ProjectReference Include="..\Core\Interfaces\StockSimulator.Core.Interfaces.csproj" />
     <ProjectReference Include="..\Domain\StockSimulator.Domain.csproj" />
+    <ProjectReference Include="..\Web\Services\StockSimulator.Web.Services.csproj" />
+    <ProjectReference Include="..\Web\Controllers\StockSimulator.Web.Controllers.csproj" />
+    <ProjectReference Include="..\Database\StockSimulator.Database.csproj" />
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.9">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="9.0.9" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.3" />
   </ItemGroup>
 

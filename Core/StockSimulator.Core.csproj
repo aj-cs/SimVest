@@ -15,6 +15,7 @@
   <ItemGroup>
     <ProjectReference Include="Interfaces\StockSimulator.Core.Interfaces.csproj" />
     <ProjectReference Include="..\Domain\StockSimulator.Domain.csproj" />
+    <ProjectReference Include="..\Database\StockSimulator.Database.csproj" />
   </ItemGroup>
 
 </Project>
